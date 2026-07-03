@@ -1,0 +1,70 @@
+@ContosoPizza_HostAddress = http://localhost:5283
+
+###
+# Pizza API - GET (all)
+# Expected: 200 OK
+GET {{ContosoPizza_HostAddress}}/pizza/
+Accept: application/json
+
+###
+# Pizza API - GET (by id - existing)
+# Expected: 200 OK
+GET {{ContosoPizza_HostAddress}}/pizza/1
+Accept: application/json
+
+###
+# Pizza API - GET (by id - not found)
+# Expected: 404 Not Found
+GET {{ContosoPizza_HostAddress}}/pizza/999
+Accept: application/json
+
+###
+# Pizza API - POST (create)
+# Expected: 201 Created
+POST {{ContosoPizza_HostAddress}}/pizza/
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "Hawaiian",
+  "isGlutenFree": false
+}
+
+###
+# Pizza API - PUT (update - success)
+# Expected: 204 No Content
+PUT {{ContosoPizza_HostAddress}}/pizza/2
+Accept: application/json
+Content-Type: application/json
+
+{
+  "id": 2,
+  "name": "Veggie (Updated)",
+  "isGlutenFree": true
+}
+
+###
+# Pizza API - PUT (update - bad request because path id != body id)
+# Expected: 400 Bad Request
+PUT {{ContosoPizza_HostAddress}}/pizza/1
+Accept: application/json
+Content-Type: application/json
+
+{
+  "id": 999,
+  "name": "Mismatch Id",
+  "isGlutenFree": false
+}
+
+###
+# Pizza API - DELETE (delete existing)
+# Expected: 204 No Content
+DELETE {{ContosoPizza_HostAddress}}/pizza/3
+Accept: application/json
+
+###
+# Pizza API - DELETE (delete - not found)
+# Expected: 404 Not Found
+DELETE {{ContosoPizza_HostAddress}}/pizza/999
+Accept: application/json
+
